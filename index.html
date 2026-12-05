@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-baLZmsy0FCUjXxCjcqhU/LDmX6eQNDy7T/DWJ58GkP8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Alex Solar</title></head><body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@200;300;500;700;800&display=swap">
+<style>
+:root{
+  --gut-l:max(16px,env(safe-area-inset-left,0px)); --gut-r:max(16px,env(safe-area-inset-right,0px));
+  --bg:#f5f6f4; --surface:#ffffff; --surface-2:#e9ebe7; --text:#16181a; --muted:#52585c;
+  --line:#d6d9d4; --lime:#b6f23a; --lime-ink:#14180a; --lime-text:#4a6b00;
+  --graphite:#1b1e20; --graphite-2:#26292c; --on-graphite:#f3f5f1; --on-graphite-muted:#aab0ac;
+  --ph-bg:#24282a; --ph-text:#9aa19c; --ph-line:#3b4144;
+  --ok:#2d7a1f; --focus:#2563eb;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-head:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1112; --surface:#181b1d; --surface-2:#202427; --text:#eef1ec; --muted:#a3aaa5;
+    --line:#2c3134; --lime:#c6ff3d; --lime-text:#c6ff3d; --ok:#8be07a; --focus:#8ab4ff;
+    --ph-bg:#1b1e20; --ph-text:#8b928d; --ph-line:#33393c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1112; --surface:#181b1d; --surface-2:#202427; --text:#eef1ec; --muted:#a3aaa5;
+  --line:#2c3134; --lime:#c6ff3d; --lime-text:#c6ff3d; --ok:#8be07a; --focus:#8ab4ff;
+  --ph-bg:#1b1e20; --ph-text:#8b928d; --ph-line:#33393c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--font-head);line-height:1.12;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+section.block{padding:clamp(52px,9vw,88px) 0}
+.eyebrow{font:700 clamp(16px,2.4vw,24px) var(--font-head);letter-spacing:.16em;text-transform:uppercase;color:var(--lime-text);margin-bottom:12px}
+h2{font-size:clamp(26px,5vw,44px);font-weight:700;letter-spacing:-.02em;margin-bottom:clamp(22px,4vw,36px);overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 28px;border:0;border-radius:999px;background:var(--lime);color:var(--lime-ink);font:700 15px var(--font-head);text-decoration:none;cursor:pointer;transition:transform .2s,filter .2s}
+@media(hover:hover){.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}}
+.btn:active{filter:brightness(.96)}
+.btn.ghost{background:transparent;color:var(--on-graphite);border:1px solid rgba(255,255,255,.35)}
+/* photo slots */
+.photo{margin:0;position:relative;overflow:hidden;background:var(--ph-bg);border:1px solid var(--ph-line);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.photo.pack img{object-fit:contain}
+.photo.noimg{background:linear-gradient(150deg,#2b2f31 0%,#1c1f21 100%);flex-direction:column;gap:10px}
+.ph-brand{font:700 12px var(--font-head);letter-spacing:.18em;text-transform:uppercase;color:var(--ph-text);text-align:center;padding:0 12px}
+.photo .cat-ico{width:30%;max-width:92px;min-width:48px;height:auto;color:var(--ph-text);opacity:.9}
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--graphite) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--on-graphite);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+.logo{display:inline-flex;align-items:center;min-height:44px;font:300 15px var(--font-head);letter-spacing:.36em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.logo b{font-weight:700;color:var(--lime)}
+nav.main{display:flex;gap:4px;align-items:center;flex-wrap:nowrap;justify-content:flex-end}
+nav.main a,.theme{color:var(--on-graphite);text-decoration:none;font:300 clamp(13px,1.47vw,18px) var(--font-head);text-transform:uppercase;letter-spacing:.18em;padding:8px 10px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+@media(hover:hover){nav.main a:hover{color:var(--lime)}}
+.theme{background:transparent;border:1px solid rgba(255,255,255,.25);cursor:pointer;font-family:inherit}
+.burger{display:none;width:44px;height:44px;padding:0;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:8px;color:var(--on-graphite);cursor:pointer}
+.burger svg{display:block}
+.burger .b-x{display:none}
+.burger[aria-expanded="true"] .b-x{display:block}
+.burger[aria-expanded="true"] .b-o{display:none}
+@media(max-width:760px){
+  .burger{display:inline-flex}
+  header.top .bar{position:relative}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;padding:10px var(--gut-r) 14px var(--gut-l);background:var(--graphite);border-bottom:1px solid rgba(255,255,255,.12);max-height:calc(100dvh - 72px - env(safe-area-inset-top,0px));overflow-y:auto}
+  nav.main.open{display:flex}
+  nav.main a,.theme{font-size:15px;letter-spacing:.14em;min-height:48px;padding:10px 12px}
+  .theme{justify-content:flex-start}
+}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 72px);background:var(--graphite);color:var(--on-graphite);overflow:hidden;display:flex;flex-direction:column}
+.hero-bg{position:absolute;left:0;right:0;top:-10%;height:120%;will-change:transform;
+  background:linear-gradient(90deg,rgba(18,20,22,.82) 0%,rgba(18,20,22,.45) 55%,rgba(18,20,22,.2) 100%),linear-gradient(180deg,rgba(18,20,22,.35) 0%,rgba(18,20,22,.1) 40%,rgba(18,20,22,.7) 100%),url("img/hero.jpg") 62% 42%/cover no-repeat,#1f2427}
+.hero-in{width:100%;position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:flex-end;padding-top:clamp(120px,22vh,200px);padding-bottom:clamp(40px,10vh,96px)}
+.hero h1{font-weight:200;font-size:clamp(30px,6vw,84px);letter-spacing:.4em;text-transform:uppercase;white-space:nowrap}
+.hero .slogan{margin-top:22px;font-size:clamp(16px,2.2vw,22px);color:var(--on-graphite-muted);max-width:34ch}
+.hero .cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:480px){.hero h1{letter-spacing:.24em}.hero .cta .btn{flex:1 1 100%}}
+@media(max-height:480px) and (orientation:landscape){.hero{min-height:calc(100svh - 72px)}.hero-in{padding-top:84px;padding-bottom:28px}.hero .slogan{margin-top:12px}.hero .cta{margin-top:18px}}
+/* assortment rail */
+.rail{position:absolute;z-index:5;right:var(--gut-r);top:20px;width:min(240px,calc(100vw - var(--gut-l) - var(--gut-r)))}
+.rail-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:10px 16px;background:rgba(20,22,24,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--on-graphite);border:1px solid rgba(255,255,255,.2);border-radius:14px;font:600 13px var(--font-head);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.rail-btn svg{transition:transform .25s}
+.rail-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.rail ul{list-style:none;margin:8px 0 0;padding:6px;background:rgba(20,22,24,.92);border:1px solid rgba(255,255,255,.15);border-radius:14px;display:grid;gap:2px}
+.rail ul[hidden]{display:none}
+.rail li a{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:10px;color:var(--on-graphite);text-decoration:none;font-size:15px}
+.rail li a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+.rail li a:active{background:rgba(255,255,255,.12)}
+@media(hover:hover){.rail li a:hover{background:rgba(255,255,255,.08)}}
+/* cards */
+.grid{display:grid;gap:20px}
+.grid.c4{grid-template-columns:repeat(4,1fr)}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:980px){.grid.c4{grid-template-columns:repeat(2,1fr)}.grid.c3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid.c4,.grid.c3,.grid.c2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .photo{aspect-ratio:4/3;border:0;border-radius:0;border-bottom:1px solid var(--line)}
+.card-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:21px;font-weight:700}
+.card p{color:var(--muted);font-size:15px}
+.price{margin-top:auto;padding-top:10px;font:700 15px var(--font-head)}
+.services .card .photo{aspect-ratio:3/2}
+/* calculator */
+.calc-sec{background:var(--graphite);color:var(--on-graphite)}
+.calc-sec h2{color:var(--on-graphite)}
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--graphite-2);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:26px}
+@media(max-width:600px){.panel{padding:18px;border-radius:18px}}
+.field{margin-bottom:22px}
+.field:last-child{margin-bottom:0}
+.field label,.field .lbl{display:flex;justify-content:space-between;gap:10px;font:600 12px var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:var(--on-graphite-muted);margin-bottom:8px}
+.field output{color:var(--lime);font-weight:700}
+.row{display:grid;grid-template-columns:1fr 120px;gap:12px;align-items:center}
+@media(max-width:400px){.row{grid-template-columns:1fr 96px}}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;accent-color:var(--lime);cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:rgba(255,255,255,.22)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,255,255,.22)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:var(--lime);border:3px solid var(--graphite-2);box-shadow:0 0 0 1px var(--lime)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--lime);border:3px solid var(--graphite-2);box-shadow:0 0 0 1px var(--lime)}
+input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+.num,.in{width:100%;min-height:48px;padding:10px 14px;background:#111314;color:var(--on-graphite);border:1px solid rgba(255,255,255,.2);border-radius:12px;font:500 16px var(--font-body)}
+.num::placeholder,.in::placeholder{color:#7d847f}
+.res{display:grid;gap:18px;align-content:start}
+.big{font:200 clamp(44px,8vw,68px)/1 var(--font-head);color:var(--lime);letter-spacing:-.02em}
+.big small{font-size:.35em;color:var(--on-graphite-muted);font-weight:400;margin-left:6px;letter-spacing:0}
+.res .k{font:600 12px var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:var(--on-graphite-muted);margin-bottom:6px}
+.res .note{font-size:13px;color:var(--on-graphite-muted);border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+@media(max-width:400px){.kit .big small{display:block;margin:4px 0 0}.res .k{font-size:12px}}
+.kit .big{font-size:clamp(34px,5vw,48px);overflow-wrap:anywhere}
+.goals{display:grid;gap:10px}
+.goals label{display:block;margin:0;text-transform:none;letter-spacing:0;font:400 15px var(--font-body);color:var(--on-graphite)}
+.goals input{position:absolute;opacity:0;pointer-events:none}
+.goals span{display:block;min-height:56px;padding:14px 16px;border:1px solid rgba(255,255,255,.2);border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+@media(hover:hover){.goals span:hover{border-color:rgba(198,255,61,.6);transform:translateY(-1px)}}
+.goals b{display:block;font:700 16px var(--font-head);margin-bottom:4px}
+.goals em{display:block;font-style:normal;font-size:13px;line-height:1.45;color:var(--on-graphite-muted)}
+.goals input:checked+span{border-color:var(--lime);background:rgba(198,255,61,.1)}
+.goals input:checked+span b{color:var(--lime)}
+.goals input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+.cat-link{text-decoration:none;color:inherit;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.cat-link .photo{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cat-link .go{margin-top:6px;font:700 14px var(--font-head);color:var(--lime-text);transition:transform .3s}
+.cat-link:focus-visible{border-color:var(--lime)}
+@media(hover:hover){
+  .cat-link:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.18);border-color:var(--lime)}
+  .cat-link:hover .photo{transform:scale(1.06)}
+  .cat-link:hover .go{transform:translateX(6px)}
+}
+.cat-link:active{border-color:var(--lime);transform:scale(.99)}
+.cpage{padding-top:clamp(24px,5vw,48px)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:20px;color:var(--lime-text);font:600 15px var(--font-head);text-decoration:none}
+@media(hover:hover){.back:hover{text-decoration:underline}}
+.cp-title{font-size:clamp(30px,6vw,64px);font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+.cp-intro{max-width:60ch;color:var(--muted);font-size:18px;margin-bottom:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+@media(max-width:760px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:calc(-1*var(--gut-l));margin-right:calc(-1*var(--gut-r));padding:2px var(--gut-r) 6px var(--gut-l);scroll-padding:0 var(--gut-l);overscroll-behavior-x:contain}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;white-space:nowrap}
+}
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 14px var(--font-head);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+@media(hover:hover){.chip:hover{border-color:var(--lime-text);transform:translateY(-1px)}}
+.chip[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.pcard{position:relative;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s;animation:pin .5s both}
+@media(hover:hover){.pcard:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(0,0,0,.16);border-color:var(--lime)}}
+.pcard .photo{aspect-ratio:4/3;border:0;border-bottom:1px solid var(--line);border-radius:0;transition:transform .5s}
+@media(hover:hover){.pcard:hover .photo{transform:scale(1.05)}}
+.pcard .pimg{overflow:hidden}
+.pbody{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pbrand{font:700 12px var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--lime-text)}
+.pbody h3{font-size:19px;overflow-wrap:anywhere}
+.pbody h3.fit,.modal-body h2.fit{white-space:nowrap;overflow-wrap:normal}
+.popen{all:unset;display:inline;cursor:pointer;color:inherit}
+.popen::after{content:"";position:absolute;inset:0;z-index:1;border-radius:20px}
+.popen:focus-visible::after{outline:3px solid var(--focus);outline-offset:-3px}
+.pcard .pbtn{position:relative;z-index:2}
+.phint{font:600 13px var(--font-head);color:var(--lime-text);margin-top:2px}
+.pnote{font-size:12px;line-height:1.4;color:var(--muted);font-weight:400;font-family:var(--font-body);display:block;margin-top:2px}
+@media(max-width:600px){.pcard .photo{aspect-ratio:16/10}.pbody{padding:16px 16px 18px}.pbtn{width:100%}}
+.pseries{font:500 13px var(--font-body);color:var(--muted);margin-top:-4px}
+.pspecs{margin:0;padding:0;list-style:none;color:var(--muted);font-size:14px;display:grid;gap:2px}
+.pprice{margin-top:auto;padding-top:8px;font:700 17px var(--font-head)}
+.pbtn{margin-top:10px;min-height:48px;padding:8px 20px;font-size:14px}
+.cp-note{margin-top:28px;color:var(--muted);font-size:14px}
+.cp-other{margin-top:40px;display:flex;gap:10px;flex-wrap:wrap}
+.cp-other a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px var(--font-head);transition:border-color .2s,transform .2s}
+@media(hover:hover){.cp-other a:hover{border-color:var(--lime-text);transform:translateY(-1px)}}
+/* картка товару (модальне вікно) */
+html.modal-open,html.modal-open body{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) var(--gut-r) max(16px,env(safe-area-inset-bottom,0px)) var(--gut-l);background:rgba(8,10,11,.66);overscroll-behavior:contain;animation:mfade .2s both}
+.modal[hidden]{display:none}
+.modal-box{position:relative;width:min(900px,100%);max-height:min(90vh,820px);max-height:min(90dvh,820px);display:flex;flex-direction:column;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:mpop .25s cubic-bezier(.2,.7,.2,1) both}
+.modal-box:focus{outline:none}
+.modal-scroll{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:0;flex:1}
+.modal-photo .photo{height:100%;min-height:260px;aspect-ratio:auto;border:0;border-radius:0;border-right:1px solid var(--line)}
+.modal-body{padding:30px 30px 28px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.modal-body h2{font-size:clamp(24px,3.4vw,32px);margin:2px 0 0;letter-spacing:-.01em}
+.modal-body .mh{font:700 12px var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.modal-body .pspecs{font-size:15px;gap:0;color:var(--text)}
+.modal-body .pspecs li{padding:9px 0;border-bottom:1px solid var(--line)}
+.modal-body .pprice{margin-top:14px;padding-top:0;font-size:24px}
+.modal-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn.line{background:transparent;color:var(--text);border:1px solid var(--line)}
+.modal-x{position:absolute;top:10px;right:10px;z-index:5;width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(20,22,24,.82);color:#fff;cursor:pointer}
+@keyframes mfade{from{opacity:0}to{opacity:1}}
+@keyframes mpop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes msheet{from{transform:translateY(100%)}to{transform:none}}
+@media(max-width:700px){
+  .modal{align-items:flex-end;padding:max(24px,env(safe-area-inset-top,0px)) 0 0 0}
+  .modal-box{width:100%;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;border-left:0;border-right:0;border-bottom:0;animation:msheet .3s cubic-bezier(.2,.8,.2,1) both}
+  .modal-scroll{display:block}
+  .modal-photo .photo{height:auto;min-height:0;aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}
+  .modal-body{padding:20px var(--gut-r) calc(24px + env(safe-area-inset-bottom,0px)) var(--gut-l)}
+  .modal-act .btn{flex:1 1 100%}
+}
+@media(max-height:520px) and (orientation:landscape) and (max-width:900px){
+  .modal{align-items:center;padding:max(28px,env(safe-area-inset-top,0px)) max(28px,var(--gut-r)) max(28px,env(safe-area-inset-bottom,0px)) max(28px,var(--gut-l))}
+  .modal-box{width:min(100%,780px);max-height:100%;border-radius:18px;border:1px solid var(--line);animation:mpop .25s both}
+  .modal-scroll{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .modal-photo{align-self:start;position:sticky;top:0}
+  .modal-photo .photo{height:auto;aspect-ratio:4/3;border-bottom:0;border-right:1px solid var(--line)}
+  .modal-body{padding:18px 56px 18px 20px}
+  .modal-act .btn{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){.modal,.modal-box{animation:none}}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.cat-link,.cat-link .photo,.pcard,.pcard .photo{transition:none}.pcard{animation:none}.cat-link:hover{transform:none}}
+.calc-sec .eyebrow,.steps-sec .eyebrow{color:var(--lime)}
+.clients-lead{max-width:62ch;color:var(--muted);font-size:18px;margin:-12px 0 32px}
+.who{transition:transform .3s,box-shadow .3s,border-color .3s}
+@media(hover:hover){.who:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(0,0,0,.14);border-color:var(--lime)}}
+.who .ico{color:var(--lime-text);margin-bottom:10px;transition:transform .4s}
+@media(hover:hover){.who:hover .ico{transform:scale(1.1) rotate(-3deg)}}
+.clients-cta{margin-top:32px}
+@media(prefers-reduced-motion:reduce){.who,.who .ico{transition:none}}
+/* промені світла на головному екрані */
+.fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fx-rays i{position:absolute;top:-30%;right:-20%;width:140%;height:140%;transform-origin:85% 15%;mix-blend-mode:screen;
+  background:repeating-conic-gradient(from 195deg at 85% 15%,rgba(255,243,190,.0) 0deg,rgba(255,243,190,.22) 2.5deg,rgba(255,243,190,0) 6deg,rgba(255,243,190,0) 11deg);
+  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 85% 15%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 80% 80% at 85% 15%,#000 0%,transparent 75%);
+  animation:ray 14s ease-in-out infinite alternate}
+.fx-rays i:nth-child(2){opacity:.7;animation-duration:19s;animation-direction:alternate-reverse;transform:scale(1.15)}
+.fx-rays i:nth-child(3){top:-10%;right:-5%;width:90%;height:90%;background:radial-gradient(circle at 85% 15%,rgba(255,236,160,.55),rgba(255,236,160,.12) 25%,transparent 55%);-webkit-mask-image:none;mask-image:none;animation:glow 7s ease-in-out infinite alternate}
+@keyframes ray{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes glow{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.fx-rays i,.fx-rays i:nth-child(3){animation:none}}
+.partners{padding:64px 0;background:#1b1e20;color:#eef1ec;--text:#eef1ec;--lime-text:#c6ff3d}
+.partners h2{margin-bottom:28px;color:#eef1ec}
+.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:32px 72px;justify-content:center;align-items:center}
+.logos li{display:flex;align-items:center;justify-content:center;padding:8px}
+.plogo.fox{max-height:150px}
+.plogo{display:block;width:auto;height:auto;max-width:100%;max-height:130px}
+@media(max-width:640px){.logos{gap:28px 40px;flex-direction:column}.plogo{max-height:104px}}
+/* steps */
+.steps-sec{background:var(--graphite);color:var(--on-graphite)}
+.steps-sec h2{color:var(--on-graphite)}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:92px;height:1px;background:linear-gradient(90deg,var(--lime),rgba(198,255,61,.15))}
+.tl li{position:relative;padding:0 18px 0 0}
+.tl .n{display:block;font:200 clamp(56px,6.5vw,84px)/1 var(--font-head);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.45);margin-bottom:18px;transition:-webkit-text-stroke-color .3s,color .3s}
+.tl li::before{content:"";position:absolute;left:0;top:86px;width:13px;height:13px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px rgba(198,255,61,.15)}
+@media(hover:hover){.tl li:hover .n{color:var(--lime);-webkit-text-stroke-color:var(--lime)}}
+.tl h3{margin-top:34px;font-size:20px}
+.tl p{margin-top:8px;font-size:14px;line-height:1.55;color:var(--on-graphite-muted)}
+@media(max-width:980px){
+  .tl{grid-template-columns:1fr;gap:34px;padding-left:34px}
+  .tl::before{left:6px;right:auto;top:8px;bottom:8px;width:1px;height:auto;background:linear-gradient(180deg,var(--lime),rgba(198,255,61,.15))}
+  .tl li{padding:0}
+  .tl li::before{left:-34px;top:20px}
+  .tl .n{font-size:44px;margin-bottom:6px}
+  .tl h3{margin-top:0}
+}
+/* form & contacts */
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
+@media(max-width:600px){.form,.contacts{padding:20px;border-radius:18px}.form .btn{width:100%}}
+.form .in{background:var(--bg);color:var(--text);border-color:var(--line)}
+.form .in::placeholder{color:var(--muted)}
+.form .field label{color:var(--muted)}
+textarea.in{min-height:110px;resize:vertical}
+.check{display:flex;gap:12px;align-items:flex-start;min-height:44px;font-size:14px;color:var(--muted);margin-bottom:18px}
+.check input{width:24px;height:24px;margin:0;accent-color:var(--lime);flex:none}
+.msg{margin-top:14px;font-weight:600;color:var(--ok)}
+.msg.err{color:#b3261e}
+:root[data-theme="dark"] .msg.err{color:#ff8a80}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .msg.err{color:#ff8a80}}
+.msg[hidden]{display:none}
+.contacts{background:var(--graphite);color:var(--on-graphite);border-radius:20px;padding:26px}
+.contacts dl{margin:18px 0}
+.contacts dt{font:600 12px var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:var(--on-graphite-muted);margin-top:14px}
+.contacts dd{margin:2px 0 0;overflow-wrap:anywhere}
+footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:13px;text-align:center}
+/* reveal: content is visible by default; hidden only when JS has armed it */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.js .reveal.is-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .btn,.rail-btn svg{transition:none}
+}
+</style>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Alex Solar, нагору">Alex <b>Solar</b></a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mainNav" aria-label="Меню"><svg class="b-o" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="b-x" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="main" id="mainNav" aria-label="Головна навігація">
+      <a href="#services">Послуги</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#contacts">Контакти</a>
+      <button class="theme" type="button" id="theme" aria-label="Змінити тему">Тема</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div id="home">
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+  <div class="fx fx-rays" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="rail" id="rail">
+    <button class="rail-btn" id="railBtn" type="button" aria-expanded="false" aria-controls="railList">
+      <span>Асортимент</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <ul id="railList" hidden>
+      <li><a href="#panels">Сонячні панелі</a></li>
+      <li><a href="#inverters">Інвертори</a></li>
+      <li><a href="#batteries">Акумулятори</a></li>
+      <li><a href="#rent">Оренда генераторів</a></li>
+    </ul>
+  </div>
+
+  <div class="wrap hero-in">
+    <h1 id="h1">Alex Solar</h1>
+    <p class="slogan">Сонячні електростанції під ключ для дому та бізнесу.</p>
+    <div class="cta">
+      <a class="btn" href="#request">Залишити заявку</a>
+      <a class="btn ghost" href="#calc">Розрахувати станцію</a>
+    </div>
+  </div>
+</section>
+
+<section class="block services" id="services">
+  <div class="wrap">
+    <p class="eyebrow reveal">Послуги</p>
+    <h2 class="reveal">Від заміру до запуску станції</h2>
+    <div class="grid c3">
+      <article class="card reveal">
+        <figure class="photo"><img src="img/installers.jpg" alt="Монтажники встановлюють сонячні панелі на даху" loading="lazy" style="object-position:50% 72%"></figure>
+        <div class="card-body"><h3>Монтаж на дах</h3><p>Скатний або плаский дах. Спершу перевіряємо конструкцію та підбираємо кріплення.</p></div>
+      </article>
+      <article class="card reveal">
+        <figure class="photo"><img src="img/ground.jpg" alt="Наземна сонячна електростанція: ряди панелей на опорах" loading="lazy" style="object-position:0% 50%"></figure>
+        <div class="card-body"><h3>Наземні станції</h3><p>Панелі на опорах, якщо дах не підходить або потрібна більша потужність.</p></div>
+      </article>
+      <article class="card reveal">
+        <figure class="photo"><img src="img/setup.jpg" alt="Монтаж і підключення інвертора" loading="lazy"></figure>
+        <div class="card-body"><h3>Підключення та налаштування</h3><p>Поєднуємо панелі, інвертор і акумулятори в одну систему та перевіряємо перед запуском.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="clients">
+  <div class="wrap">
+    <p class="eyebrow reveal">Для кого працюємо</p>
+    <h2 class="reveal">Будь-який об'єкт</h2>
+    <p class="clients-lead reveal">Встановлюємо сонячні панелі на приватних будинках, у бізнесі, на підприємствах і на дахах багатоповерхівок. Підберемо рішення під ваш об'єкт.</p>
+    <div class="grid c4">
+      <article class="card reveal who"><div class="card-body"><svg class="ico" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22 22 8l16 14"/><path d="M10 20v16h24V20"/><path d="M18 36V26h8v10"/></svg><h3>Приватні будинки</h3><p>Менші рахунки за світло та запас енергії на випадок відключень. Станція на даху або на ділянці.</p></div></article>
+      <article class="card reveal who"><div class="card-body"><svg class="ico" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16h32l-3 8H9z"/><path d="M9 24v12h26V24"/><path d="M18 36v-8h8v8"/></svg><h3>Бізнес</h3><p>Передбачувані витрати на електроенергію для магазинів, офісів, кафе та складів. Монтаж без зупинки роботи.</p></div></article>
+      <article class="card reveal who"><div class="card-body"><svg class="ico" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 36V20l10 6v-6l10 6v-6l12 7v9z"/><path d="M32 12v10M32 12h4"/></svg><h3>Підприємства</h3><p>Потужні станції на дахах цехів і на землі поруч із виробництвом. Розрахунок під ваше навантаження.</p></div></article>
+      <article class="card reveal who"><div class="card-body"><svg class="ico" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38V8h16v30"/><path d="M26 18h8v20"/><path d="M15 14h2M19 14h2M15 20h2M19 20h2M15 26h2M19 26h2M15 32h2M19 32h2"/></svg><h3>Багатоповерхівки (ОСББ)</h3><p>Панелі на даху будинку для спільних потреб: освітлення, ліфти, насоси. Допомагаємо підготувати рішення для ОСББ.</p></div></article>
+    </div>
+    <p class="clients-cta reveal"><a class="btn" href="#request">Залишити заявку</a></p>
+  </div>
+</section>
+
+<section class="block" id="catalog" style="background:var(--surface-2)">
+  <div class="wrap">
+    <p class="eyebrow reveal">Каталог</p>
+    <h2 class="reveal">Асортимент</h2>
+    <div class="grid c2">
+      <a class="card cat-link reveal" id="cat-panels" href="#panels">
+        <figure class="photo pack" style="background:#1b1e20"><img src="img/panel.jpg" alt="Сонячна панель" loading="lazy"></figure>
+        <div class="card-body"><h3>Сонячні панелі</h3><p>Підбираємо моделі під розмір даху чи ділянки та потрібну потужність.</p><p class="price">Ціни та характеристики в каталозі</p><span class="go">Переглянути →</span></div>
+      </a>
+      <a class="card cat-link reveal" id="cat-inverters" href="#inverters">
+        <figure class="photo pack" style="background:#1b1e20"><img src="img/inverter.jpg" alt="Гібридний інвертор для сонячної станції" loading="lazy"></figure>
+        <div class="card-body"><h3>Інвертори</h3><p>Гібридні інвертори Deye серії SG від 5 до 125 кВт та інвертори FoxESS.</p><p class="price">Ціни та характеристики в каталозі</p><span class="go">Переглянути →</span></div>
+      </a>
+      <a class="card cat-link reveal" id="cat-batteries" href="#batteries">
+        <figure class="photo pack" style="background:#1b1e20"><img src="img/battery.jpg" alt="Акумулятор Deye" loading="lazy"></figure>
+        <div class="card-body"><h3>Акумулятори</h3><p>Накопичують енергію на вечір, ніч і відключення мережі. Deye та FoxESS, LV і HV.</p><p class="price">Характеристики в каталозі</p><span class="go">Переглянути →</span></div>
+      </a>
+      <a class="card cat-link reveal" id="cat-rent" href="#rent">
+        <figure class="photo pack" style="background:#1b1e20"><img src="img/rent.jpg" alt="Дизельний генератор EKVIVES для оренди" loading="lazy"></figure>
+        <div class="card-body"><h3>Оренда генераторів</h3><p>Оренда генераторів для будинку, бізнесу, будівництва та заходів. Підбираємо під потужність навантаження.</p><p class="price">Ціни та характеристики в каталозі</p><span class="go">Переглянути →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block partners" id="partners" aria-labelledby="partnersTitle">
+  <div class="wrap">
+    <p class="eyebrow reveal">Партнери</p>
+    <h2 class="reveal" id="partnersTitle">Працюємо з брендами</h2>
+    <ul class="logos reveal">
+      <li><img class="plogo" src="img/deye-logo.png" alt="Deye" width="520" height="244" loading="lazy"></li>
+      <li><img class="plogo fox" src="img/foxess-logo.png" alt="FoxESS" width="520" height="309" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block calc-sec" id="calc">
+  <div class="wrap">
+    <p class="eyebrow reveal">Калькулятор</p>
+    <h2 class="reveal">Оцініть потужність станції</h2>
+    <div class="calc reveal">
+      <form class="panel" id="calcBForm" novalidate>
+        <div class="field">
+          <div class="lbl" id="goalLbl">Що для вас важливо</div>
+          <div class="goals" role="radiogroup" aria-labelledby="goalLbl">
+            <label><input type="radio" name="goal" value="save" checked><span><b>Платити менше за світло</b><em>Сонячні панелі працюють разом із міською мережею й зменшують рахунок. Акумулятор не потрібен. Підходить більшості будинків.</em></span></label>
+            <label><input type="radio" name="goal" value="backup"><span><b>Не лишатися без світла</b><em>Якщо мережу вимкнули, акумулятор тримає холодильник, світло та інтернет кілька годин. Підходить, якщо відключення бувають часто.</em></span></label>
+            <label><input type="radio" name="goal" value="off"><span><b>Жити без мережі</b><em>Станція із запасом потужності й акумулятором на добу. Підходить для ділянки або будинку, куди мережу не підведено.</em></span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cons"><span>Споживання, кВт·год на місяць</span><output id="consOut">400</output></label>
+          <div class="row"><input type="range" id="consR" min="100" max="3000" step="50" value="400" aria-label="Споживання, повзунок"><input class="num" type="number" id="cons" min="0" step="10" value="400" inputmode="numeric" aria-label="Споживання, кВт·год на місяць"></div>
+        </div>
+        <div class="field">
+          <label for="areaB"><span>Площа під панелі, м²</span><output id="areaBOut">60</output></label>
+          <div class="row"><input type="range" id="areaBR" min="5" max="500" step="5" value="60" aria-label="Площа, повзунок"><input class="num" type="number" id="areaB" min="0" step="1" value="60" inputmode="numeric" aria-label="Площа, м²"></div>
+        </div>
+      </form>
+      <div class="panel res" aria-live="polite">
+        <div class="kit">
+          <div><div class="k">Потужність станції</div><div class="big"><span id="bKw">—</span><small>кВт</small></div></div>
+          <div><div class="k">Сонячних панелей</div><div class="big"><span id="bPanels">—</span><small>шт</small></div></div>
+          <div><div class="k">Інвертор (потужність)</div><div class="big"><span id="bInv">—</span><small>кВт</small></div></div>
+          <div><div class="k">Акумулятор (ємність)</div><div class="big"><span id="bBat">—</span><small>кВт·год</small></div></div>
+        </div>
+        <p class="note" id="bNote"></p>
+        <a class="btn" href="#request" id="bSend">Залишити заявку з цим розрахунком</a>
+        <p class="note">Орієнтовний комплект, не є офертою. Допущення уточнимо, остаточний склад визначається після огляду об'єкта.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block steps-sec" id="steps">
+  <div class="wrap">
+    <p class="eyebrow reveal">Етапи</p>
+    <h2 class="reveal">Від заявки до першого кіловата</h2>
+    <ol class="tl">
+      <li class="reveal"><span class="n" aria-hidden="true">01</span><h3>Заявка</h3><p>Залиште контакти та коротко опишіть завдання. Ми зв'яжемося й уточнимо деталі.</p></li>
+      <li class="reveal"><span class="n" aria-hidden="true">02</span><h3>Розрахунок</h3><p>Підберемо обладнання під ваше споживання та особливості об'єкта.</p></li>
+      <li class="reveal"><span class="n" aria-hidden="true">03</span><h3>Договір</h3><p>Узгодимо склад робіт, вартість і строки, після чого оформимо договір.</p></li>
+      <li class="reveal"><span class="n" aria-hidden="true">04</span><h3>Монтаж</h3><p>Встановимо панелі, інвертор і акумулятори з урахуванням вимог до об'єкта.</p></li>
+      <li class="reveal"><span class="n" aria-hidden="true">05</span><h3>Запуск</h3><p>Запустимо систему, перевіримо її роботу та передамо інструкції.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="request">
+  <div class="wrap two">
+    <form class="form reveal" id="reqForm" novalidate>
+      <h2 style="margin-bottom:12px">Залишити заявку</h2>
+      <p style="color:var(--muted);margin-bottom:22px">Вкажіть ім'я та телефон, ми зв'яжемося з вами для уточнення деталей.</p>
+      <div class="field"><label for="fName">Ім'я</label><input class="in" id="fName" name="name" type="text" maxlength="80" autocomplete="name" enterkeyhint="next" autocapitalize="words" required></div>
+      <div class="field"><label for="fPhone">Телефон</label><input class="in" id="fPhone" name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" enterkeyhint="next" placeholder="+380" required></div>
+      <div class="field"><label for="fMsg">Завдання (необов'язково)</label><textarea class="in" id="fMsg" name="msg" maxlength="1000"></textarea></div>
+      <label class="check"><input type="checkbox" id="fConsent" required><span>Надсилаючи форму, ви погоджуєтеся на обробку персональних даних для зв'язку з вами за заявкою.</span></label>
+      <button class="btn" type="submit">Надіслати заявку</button>
+      <p class="msg" id="fMsgOut" role="status" hidden></p>
+    </form>
+    <aside class="contacts reveal" id="contacts">
+      <h2 style="margin-bottom:0;font-size:28px">Контакти</h2>
+      <dl>
+        <dt>Місто</dt><dd>Київ</dd>
+        <dt>Телефон</dt><dd>+380 44 000 00 00</dd>
+        <dt>E-mail</dt><dd>info@alexsolar.example</dd>
+        <dt>Адреса</dt><dd>вул. Сонячна, 1, Київ</dd>
+      </dl>
+      <p style="color:var(--on-graphite-muted);font-size:14px">Телефон, e-mail і адреса демонстраційні, їх буде замінено на реальні дані компанії.</p>
+    </aside>
+  </div>
+</section>
+</div>
+
+<section class="block cpage" id="catalogPage" hidden aria-live="polite">
+  <div class="wrap">
+    <a class="back" href="#catalog">← До асортименту</a>
+    <p class="eyebrow" id="cpEyebrow">Каталог</p>
+    <h1 class="cp-title" id="cpTitle"></h1>
+    <p class="cp-intro" id="cpIntro"></p>
+    <div class="chips" id="cpBrands" role="group" aria-label="Бренди"></div>
+    <div class="pgrid" id="cpGrid"></div>
+    <p class="cp-note" id="cpNote"></p>
+    <nav class="cp-other" aria-label="Інші категорії" id="cpOther"></nav>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© Alex Solar</div></footer>
+
+<div class="modal" id="pm" hidden>
+  <div class="modal-box" id="pmBox" role="dialog" aria-modal="true" aria-labelledby="pmTitle" tabindex="-1">
+    <button class="modal-x" id="pmX" type="button" aria-label="Закрити"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="modal-scroll">
+      <div class="modal-photo" id="pmPhoto"></div>
+      <div class="modal-body">
+        <span class="pbrand" id="pmBrand"></span>
+        <h2 id="pmTitle"></h2>
+        <p class="pseries" id="pmSeries"></p>
+        <h3 class="mh">Характеристики</h3>
+        <ul class="pspecs" id="pmSpecs"></ul>
+        <p class="pprice" id="pmPrice"></p>
+        <p class="pnote" id="pmNote"></p>
+        <div class="modal-act"><a class="btn" id="pmAsk" href="#request">Запитати ціну</a><button class="btn line" id="pmClose" type="button">Закрити</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Калькулятор: константи (орієнтовні, допущення буде уточнено) ---- */
+  var YIELD_KWH_PER_KW_YEAR=1000; // питоме річне вироблення, кВт·год на 1 кВт; орієнтовно, залежить від регіону
+  // Формула: потреба, кВт = споживання за місяць × 12 / YIELD × запас за метою;
+  // максимум за площею, кВт = площа × частка / (площа панелі / потужність панелі);
+  // потужність станції = min(потреба, максимум за площею).
+
+  function $(id){return document.getElementById(id)}
+  function fmt(n,d){return n.toLocaleString('uk-UA',{maximumFractionDigits:d||0})}
+  function link(a,b,fn){a.addEventListener('input',function(){b.value=a.value;fn()});b.addEventListener('input',function(){a.value=b.value;fn()})}
+  /* ---- Калькулятор (за метою). Допущення орієнтовні, їх треба підтвердити ---- */
+  var PANEL_KW=0.55;          // потужність однієї панелі, кВт; орієнтовно
+  var PANEL_AREA_M2=2.6;      // площа однієї панелі, м²; орієнтовно
+  var USABLE_B=0.6;           // частка площі під панелі; орієнтовно
+  var OVERSIZE={save:1,backup:1.2,off:1.5}; // запас потужності залежно від мети; орієнтовно
+  var BAT_DAYS={save:0,backup:0.4,off:1};   // частка добового споживання в акумуляторі; орієнтовно
+  // дописує текст у поле «Завдання» новим рядком, не стираючи те, що ввів користувач
+  function addMsg(t){
+    var f=$('fMsg'),v=f.value;
+    if(v.split('\n').indexOf(t)>=0)return;
+    f.value=v.trim()?v.replace(/\s+$/,'')+'\n'+t:t;
+  }
+  function calcB(){
+    var cons=parseFloat($('cons').value)||0, area=parseFloat($('areaB').value)||0;
+    var goal=document.querySelector('input[name=goal]:checked').value;
+    $('consOut').textContent=fmt(cons); $('areaBOut').textContent=fmt(area); 
+    var need=cons*12/YIELD_KWH_PER_KW_YEAR*OVERSIZE[goal];
+    var maxKw=area*USABLE_B/ (PANEL_AREA_M2/PANEL_KW);
+    var kw=Math.min(need,maxKw), note=need>maxKw?'Площі не вистачає, щоб покрити всю потребу: потужність обмежена площею.':'Потужність підібрано під ваше споживання та мету.';
+    if(cons<=0||area<=0||kw<=0){['bKw','bPanels','bInv','bBat'].forEach(function(i){$(i).textContent='—'});$('bNote').textContent=note;return}
+    var panels=Math.max(1,Math.floor(kw/PANEL_KW)), real=panels*PANEL_KW;
+    var bat=cons/30*BAT_DAYS[goal];
+    $('bKw').textContent=fmt(real,1); $('bPanels').textContent=fmt(panels); $('bInv').textContent=fmt(Math.ceil(real*2)/2,1);
+    $('bBat').textContent=bat>0?fmt(Math.ceil(bat),0):'0'; $('bNote').textContent=note;
+  }
+  link($('consR'),$('cons'),calcB); link($('areaBR'),$('areaB'),calcB);
+    Array.prototype.forEach.call(document.querySelectorAll('input[name=goal]'),function(r){r.addEventListener('change',calcB)});
+  $('calcBForm').addEventListener('submit',function(e){e.preventDefault()});
+  calcB();
+  $('bSend').addEventListener('click',function(){
+    var goalTxt=document.querySelector('input[name=goal]:checked').parentNode.querySelector('b').textContent;
+    var bat=$('bBat').textContent;
+    var t='Розрахунок: мета «'+goalTxt+'», споживання '+$('cons').value+' кВт·год/міс., площа '+$('areaB').value+' м². Станція '+$('bKw').textContent+' кВт, панелей '+$('bPanels').textContent+', інвертор '+$('bInv').textContent+' кВт, акумулятор '+(bat==='0'?'не потрібен':bat+' кВт·год')+'.';
+    addMsg(t);
+  });
+
+
+  /* ---- Каталог: сторінки категорій ----
+     Щоб додати модель: допишіть об'єкт у products потрібної категорії.
+     Поля: brand, model, series (необов'язково), specs (список рядків), img (шлях до фото або ''),
+     price (рядок: ASK або pr(число,'/доба')), pflag (необов'язково: 'sim' за схожими моделями, 'stock' наявність уточнюйте).
+     Без фото показується графітовий блок з іконкою категорії та брендом.
+     Новий бренд з'явиться у фільтрі автоматично. ask:'rent' у категорії змінює кнопку на «Запитати оренду». */
+  var ICONS={
+    panels:'<rect x="8" y="14" width="48" height="32" rx="2"/><path d="M8 25h48M8 36h48M24 14v32M40 14v32M32 46v8M22 54h20"/>',
+    inverters:'<rect x="12" y="9" width="40" height="46" rx="4"/><path d="M19 32c3-8 6-8 8 0s5 8 8 0 4-6 6-3"/><path d="M20 17h10M20 47h24"/>',
+    rent:'<rect x="8" y="20" width="48" height="26" rx="3"/><path d="M35 26l-7 9h8l-5 9"/><path d="M14 46v6M50 46v6"/><circle cx="16" cy="27" r="1.4"/>',
+    batteries:'<rect x="9" y="20" width="42" height="26" rx="3"/><path d="M51 29h4v8h-4"/><path d="M17 28v10M25 28v10M33 28v10"/>'};
+  var ASK='Ціна за запитом', PRICE_NOTE='Орієнтовні ціни за відкритими пропозиціями магазинів і оголошень, частково за схожими моделями. Актуальну ціну уточнюйте за запитом.',
+    NOTE='Наявність і комплектацію уточнюйте за запитом. '+PRICE_NOTE+' Для решти моделей ціна за запитом. Дані на 05.12.2026. Характеристики наведено за відкритими даними виробників і продавців, остаточні параметри підтвердимо перед замовленням.',
+    NOTE_RENT='Вартість оренди вказано за добу, за відкритими оголошеннями про оренду, переважно за схожими моделями. Актуальну ціну уточнюйте за запитом.'+''+' Дані на 05.12.2026. Остаточна ціна залежить від терміну, доставки, палива та підключення. Характеристики наведено за відкритими даними виробників і продавців.';
+  // орієнтовна ціна: «≈ 12 500 ₴» (u — одиниця, напр. '/доба')
+  function pr(n,u){return '≈\u00a0'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₴'+(u||'')}
+  // Фото моделі: поле img = 'img/products/<категорія>-<код>.jpg' (див. PHOTOS_NEEDED.md). Порожнє поле: графітовий блок з іконкою й брендом.
+  function dey(model,kw,hv,ph,extra,price,pflag){return {brand:'Deye',model:model,img:'',pflag:pflag,specs:['Потужність: '+kw+' кВт','Фази: '+ph,'Тип: '+(hv?'HV (високовольтний акумулятор)':'LV (низьковольтний акумулятор)')].concat(extra||[]),price:price||ASK}}
+  var CATALOG={
+    panels:{title:'Сонячні панелі',icon:'panels',
+      intro:'Моделі, які ми можемо запропонувати. Підберемо кількість і потужність панелей під розмір вашого даху чи ділянки.',
+      products:[
+        {brand:'JA Solar',model:'JAM72S30-550/MR',img:'',specs:['Потужність: 550 Вт','Технологія: монокристалічна PERC, 144 напівкомірки','Гарантія на виріб: 12 років'],price:ASK},
+        {brand:'LONGi',series:'Hi-MO 6',model:'LR5-54HTH-430M',img:'',specs:['Потужність: 430 Вт'],price:pr(3900),pflag:'stock'},
+        {brand:'Trina Solar',series:'Vertex S+',model:'TSM-440NEG9R.28',img:'',specs:['Потужність: 440 Вт','Технологія: n-типу i-TOPCon, 144 комірки','Конструкція: двоскляна'],price:ASK},
+        {brand:'Jinko Solar',series:'Tiger Neo',model:'JKM580N-72HL4-V',img:'',specs:['Потужність: 580 Вт','Технологія: n-типу TOPCon, 144 комірки','Конструкція: одностороння (монофаціальна)'],price:ASK},
+        {brand:'Canadian Solar',series:'TOPHiKu6',model:'CS6W-550T',img:'',specs:['Потужність: 550 Вт','Технологія: n-типу TOPCon, 144 комірки','Гарантія на виріб: 12 років'],price:ASK},
+        {brand:'Canadian Solar',series:'HiKu6',model:'CS6W-550MS',img:'',specs:['Потужність: 550 Вт','Технологія: монокристалічна PERC'],price:ASK}]},
+    inverters:{title:'Інвертори',icon:'inverters',
+      intro:'Гібридні інвертори Deye серії SG від 5 до 125 кВт та інвертори FoxESS. Підберемо потужність і тип акумулятора під ваш об\'єкт.',
+      products:[
+        dey('SUN-5K-SG04LP3-EU',5,false,3,['Напруга акумулятора: 40–60 В']),
+        dey('SUN-8K-SG04LP3-EU',8,false,3,['Напруга акумулятора: 40–60 В']),
+        dey('SUN-12K-SG04LP3-EU',12,false,3,['Напруга акумулятора: 40–60 В'],pr(117900),'stock'),
+        dey('SUN-5K-SG01HP3-EU-AM2',5,true,3,['Напруга акумулятора: 160–700 В']),
+        dey('SUN-10K-SG01HP3-EU-AM2',10,true,3,['Напруга акумулятора: 160–700 В'],pr(94900),'stock'),
+        dey('SUN-25K-SG01HP3-EU-AM2',25,true,3,['Напруга акумулятора: 160–700 В']),
+        dey('SUN-30K-SG01HP3-EU-BM3',30,true,3,['Напруга акумулятора: 160–800 В']),
+        dey('SUN-50K-SG01HP3-EU-BM4',50,true,3,['Напруга акумулятора: 160–800 В']),
+        dey('SUN-100K-SG02HP3-EU-GM10',100,true,3,['Напруга акумулятора: 160–1000 В']),
+        dey('SUN-125K-SG02HP3-EU-GM10',125,true,3,['Напруга акумулятора: 160–1000 В']),
+        {brand:'FoxESS',series:'H1 G2',model:'H1-5.0-E-G2',img:'',specs:['Потужність: 5 кВт','Фази: 1','Тип: гібридний','Напруга акумулятора: 80–480 В'],price:ASK},
+        {brand:'FoxESS',series:'KH',model:'KH10',img:'',specs:['Потужність: 10 кВА','Фази: 1','Напруга акумулятора: 85–480 В'],price:ASK},
+        {brand:'FoxESS',series:'P3-S',model:'P3-5.0-SH',img:'',specs:['Потужність: 5 кВт','Фази: 3','Тип: гібридний','Напруга акумулятора: 100–800 В'],price:ASK},
+        {brand:'FoxESS',series:'P3-S',model:'P3-10.0-SH',img:'',specs:['Потужність: 10 кВт','Фази: 3','Тип: гібридний','Напруга акумулятора: 100–800 В'],price:ASK},
+        {brand:'FoxESS',series:'P3-S',model:'P3-15.0-SH',img:'',specs:['Потужність: 15 кВт','Фази: 3','Тип: гібридний','Напруга акумулятора: 100–800 В'],price:ASK}]},
+    batteries:{title:'Акумулятори',icon:'batteries',
+      intro:'Акумулятори Deye та FoxESS, низьковольтні (LV) і високовольтні (HV). Накопичують енергію на вечір, ніч і відключення мережі.',
+      products:[
+        {brand:'Deye',series:'SE-G',model:'SE-G5.1 Pro-B',img:'',specs:['Ємність: 5,12 кВт·год','Напруга: 51,2 В, 100 А·год','Тип: LV, LiFePO4'],price:ASK},
+        {brand:'Deye',series:'RW-M',model:'RW-M6.1',img:'',specs:['Ємність: 6,14 кВт·год','Напруга: 51,2 В','Тип: LV'],price:ASK},
+        {brand:'Deye',series:'BOS-G',model:'BOS-GM5.1',img:'',specs:['Ємність модуля: 5,12 кВт·год','Напруга модуля: 51,2 В, 100 А·год','Тип: HV-система'],price:ASK},
+        {brand:'Deye',series:'BOS-G Pro',model:'BOS-G25 Pro',img:'',specs:['Ємність: 25,6 кВт·год','Напруга: 256 В, 5 модулів','Тип: HV, LiFePO4'],price:ASK},
+        {brand:'FoxESS',series:'EQ4800',model:'EQ4800',img:'',specs:['Ємність модуля: 4,66 кВт·год','Збірка: 2–9 модулів','Тип: HV, LFP'],price:ASK},
+        {brand:'FoxESS',series:'EQ6000 Plus',model:'EQ6000 Plus',img:'',specs:['Ємність модуля: 5,99 кВт·год','Збірки L2–L7: 11,98–41,93 кВт·год','Тип: HV, LFP'],price:ASK},
+        {brand:'FoxESS',series:'EP6',model:'EP6',img:'',specs:['Ємність блока: 5,76 кВт·год, до 4 блоків (23,04 кВт·год)','Напруга: 192 В','Тип: HV, LFP'],price:ASK}]},
+    rent:{title:'Оренда генераторів',icon:'rent',ask:'rent',
+      intro:'Оренда генераторів для будинку, бізнесу, будівництва та заходів. Підбираємо дизельні й бензинові моделі під потужність вашого навантаження.',
+      products:[
+        {brand:'Cummins',model:'C100D5',img:'',specs:['Тип: дизельний, 3 фази, 380–415 В','Резервна: 100 кВА / 80 кВт','Основна: 90 кВА / 72 кВт'],price:pr(2400,'/доба'),pflag:'sim'},
+        {brand:'Genmac',series:'Stone',model:'G45PS',img:'',specs:['Тип: дизельний, у шумозахисному кожусі','Двигун: Perkins 1103A-33TG1','Потужність: 45 кВА / 36 кВт, 3 фази, 400 В'],price:pr(1900,'/доба'),pflag:'sim'},
+        {brand:'Genmac',series:'King',model:'G100IS',img:'',specs:['Тип: дизельний, у кожусі','Двигун: Iveco NEF45TM2A','Потужність: 80 кВт (макс. 88 кВт), 3 фази, 400 В'],price:pr(2400,'/доба'),pflag:'sim'},
+        {brand:'Honda',model:'EU30is',img:'',specs:['Тип: бензиновий інверторний','Максимальна потужність: 3 кВт, 220 В','Двигун: Honda GX200'],price:pr(600,'/доба'),pflag:'sim'},
+        {brand:'Hyundai',model:'HHY 10050FE',img:'',specs:['Тип: бензиновий, 1 фаза, 220 В','Потужність: 7,5 кВт (макс. 8 кВт)','Запуск: електростартер'],price:pr(900,'/доба'),pflag:'sim'},
+        {brand:'Hyundai',model:'HHY 10050FE-ATS',img:'',specs:['Тип: бензиновий, 1 фаза, 220 В','Потужність: 7,5 кВт (макс. 8 кВт)','Комплектація: з блоком АВР'],price:pr(900,'/доба'),pflag:'sim'}]}
+  };
+  var cpBrand='';
+  // миттєва прокрутка нагору, без плавної анімації (html має scroll-behavior:smooth)
+  function jumpTop(){
+    try{window.scrollTo({top:0,left:0,behavior:'instant'})}
+    catch(e){
+      var prev=root.style.scrollBehavior;
+      root.style.scrollBehavior='auto';
+      window.scrollTo(0,0);
+      root.style.scrollBehavior=prev;
+    }
+  }
+  function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+  function icoSvg(c){return '<svg class="cat-ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[c.icon]+'</svg>'}
+  var FLAGS={sim:'за схожими моделями',stock:'за даними магазинів, наявність може відрізнятись'};
+  // фото моделі; якщо файлу немає чи він не завантажився: графітовий блок з іконкою та брендом
+  function mkPhoto(p,c){
+    var fig=el('figure','photo');
+    function ph(){fig.className='photo noimg';fig.textContent='';fig.insertAdjacentHTML('beforeend',icoSvg(c));fig.appendChild(el('span','ph-brand',p.brand))}
+    if(p.img){var im=el('img');im.alt='Фото: '+p.brand+' '+p.model;im.loading='lazy';im.onerror=ph;im.src=p.img;fig.appendChild(im)}else ph();
+    return fig;
+  }
+  // код моделі не переноситься по дефісу: один рядок, а якщо не влазить, зменшуємо кегль (мінімум 15 px), далі дозволяємо перенос
+  function fit(n){
+    if(!n||!n.offsetParent&&n.id!=='pmTitle')return;
+    n.classList.add('fit');n.style.fontSize='';
+    var fs=parseFloat(getComputedStyle(n).fontSize);
+    while(n.scrollWidth>n.clientWidth+1&&fs>15){fs-=1;n.style.fontSize=fs+'px'}
+    if(n.scrollWidth>n.clientWidth+1)n.classList.remove('fit');
+  }
+  function fitAll(){Array.prototype.forEach.call(document.querySelectorAll('.pbody h3'),fit);if(!pm.hidden)fit($('pmTitle'))}
+  function isRent(c){return c.ask==='rent'}
+  function hasPrice(p){return p.price!==ASK}
+  function priceNote(c,p){return hasPrice(p)?(isRent(c)?'орієнтовна ціна за добу, уточнюйте за запитом':'орієнтовна ціна, уточнюйте за запитом')+(p.pflag?' · '+FLAGS[p.pflag]:''):''}
+  function askText(c,p){return isRent(c)?'Цікавить оренда: '+p.brand+' '+p.model+'.':'Цікавить: '+c.title+', '+p.brand+' '+p.model+'.'}
+  function renderCat(key){
+    var c=CATALOG[key];
+    $('cpTitle').textContent=c.title; $('cpIntro').textContent=c.intro;
+    var brands=[];c.products.forEach(function(p){if(brands.indexOf(p.brand)<0)brands.push(p.brand)});
+    var bw=$('cpBrands');bw.textContent='';
+    [''].concat(brands).forEach(function(b){
+      var ch=el('button','chip',b||'Усі бренди');ch.type='button';ch.setAttribute('aria-pressed',String(b===cpBrand));
+      ch.addEventListener('click',function(){
+        cpBrand=b;renderCat(key);
+        // після перерисовки повертаємо фокус на натиснутий чип
+        var chips=$('cpBrands').children,i=[''].concat(brands).indexOf(b);
+        if(chips[i]){chips[i].focus({preventScroll:true});if(chips[i].scrollIntoView)chips[i].scrollIntoView({block:'nearest',inline:'nearest'})}
+      });bw.appendChild(ch);
+    });
+    var g=$('cpGrid');g.textContent='';
+    c.products.filter(function(p){return !cpBrand||p.brand===cpBrand}).forEach(function(p,i){
+      var card=el('article','pcard');card.style.animationDelay=(i*60)+'ms';
+      var wrap=el('div','pimg');wrap.appendChild(mkPhoto(p,c));card.appendChild(wrap);
+      var body=el('div','pbody');body.appendChild(el('span','pbrand',p.brand));
+      var h=el('h3');var op=el('button','popen',p.model);op.type='button';op.setAttribute('aria-haspopup','dialog');
+      op.addEventListener('click',function(){openModal(key,p,op)});h.appendChild(op);body.appendChild(h);
+      if(p.series)body.appendChild(el('p','pseries','Серія '+p.series));
+      var ul=el('ul','pspecs');p.specs.forEach(function(t){ul.appendChild(el('li',null,t))});body.appendChild(ul);
+      var pp=el('p','pprice',p.price);if(hasPrice(p))pp.appendChild(el('span','pnote',priceNote(c,p)));body.appendChild(pp);
+      body.appendChild(el('span','phint','Детальніше →'));
+      var a=el('a','btn pbtn',isRent(c)?'Запитати оренду':'Запитати ціну');a.href='#request';
+      a.addEventListener('click',function(){addMsg(askText(c,p));wantFocus=true});
+      body.appendChild(a);card.appendChild(body);
+      card.addEventListener('click',function(e){if(e.target.closest('a,button'))return;openModal(key,p,op)});
+      g.appendChild(card);
+    });
+    $('cpNote').textContent=isRent(c)?NOTE_RENT:NOTE;
+    fitAll();
+    var o=$('cpOther');o.textContent='';
+    Object.keys(CATALOG).forEach(function(k){if(k!==key){var a=el('a',null,CATALOG[k].title);a.href='#'+k;o.appendChild(a)}});
+  }
+
+  /* ---- Картка товару (модальне вікно) ---- */
+  var pm=$('pm'), pmBox=$('pmBox'), pmOpener=null, pmShell=[];
+  var modalPushed=false, backPending=0, pendingNav='', wantFocus=false, prevCat=false;
+  function setInert(on){
+    pmShell.forEach(function(n){try{n.inert=on}catch(e){}if(on)n.setAttribute('aria-hidden','true');else n.removeAttribute('aria-hidden')});
+  }
+  function openModal(key,p,opener){
+    var c=CATALOG[key];
+    pmOpener=opener;
+    var ph=$('pmPhoto');ph.textContent='';ph.appendChild(mkPhoto(p,c));
+    $('pmBrand').textContent=p.brand;$('pmTitle').textContent=p.model;
+    var s=$('pmSeries');s.textContent=p.series?'Серія '+p.series:'';s.hidden=!p.series;
+    var ul=$('pmSpecs');ul.textContent='';p.specs.forEach(function(t){ul.appendChild(el('li',null,t))});
+    $('pmPrice').textContent=p.price;
+    $('pmNote').textContent=hasPrice(p)?priceNote(c,p):'Вартість уточнимо за вашим запитом.';
+    var ask=$('pmAsk');ask.textContent=isRent(c)?'Запитати оренду':'Запитати ціну';
+    ask.onclick=function(e){
+      e.preventDefault();addMsg(askText(c,p));wantFocus=true;
+      // спершу прибираємо запис вікна з історії, потім переходимо до форми
+      if(modalPushed)pendingNav='request';
+      closeModal(false);
+      if(!pendingNav)location.hash='request';
+    };
+    var sb=window.innerWidth-root.clientWidth;
+    pmShell=[document.querySelector('header.top'),document.querySelector('main'),document.querySelector('footer')];
+    pm.hidden=false;root.classList.add('modal-open');if(sb>0)document.body.style.paddingRight=sb+'px';
+    setInert(true);
+    pm.querySelector('.modal-scroll').scrollTop=0;
+    pmBox.focus({preventScroll:true});
+    // запис в історії, щоб «Назад» закривало лише вікно (хеш той самий)
+    try{history.pushState({modal:true},'');modalPushed=true}catch(e){modalPushed=false}
+    fit($('pmTitle'));
+  }
+  // fromPop: закриття через popstate або hashchange, зайвого history.back() не потрібно
+  function closeModal(restore,fromPop){
+    if(pm.hidden)return;
+    pm.hidden=true;root.classList.remove('modal-open');document.body.style.paddingRight='';
+    setInert(false);
+    var o=pmOpener;pmOpener=null;
+    if(restore!==false&&o&&document.body.contains(o))o.focus({preventScroll:true});
+    if(modalPushed){modalPushed=false;if(!fromPop){backPending++;try{history.back()}catch(e){backPending--}}}
+  }
+  window.addEventListener('popstate',function(){
+    if(backPending>0){backPending--;if(!backPending&&pendingNav){var h=pendingNav;pendingNav='';location.hash=h}return}
+    if(!pm.hidden)closeModal(true,true);
+  });
+  pm.addEventListener('click',function(e){if(e.target===pm)closeModal()});
+  // дотик по фону: закриваємо на touchend (надійніше на ландшафті), а наступний «ghost click» гасимо
+  var tx=0,ty=0,tOn=false;
+  pm.addEventListener('touchstart',function(e){tOn=e.target===pm&&e.touches.length===1;if(tOn){tx=e.touches[0].clientX;ty=e.touches[0].clientY}},{passive:true});
+  pm.addEventListener('touchend',function(e){
+    if(!tOn||e.target!==pm)return;tOn=false;
+    var t=e.changedTouches[0];if(Math.abs(t.clientX-tx)>10||Math.abs(t.clientY-ty)>10)return;
+    if(e.cancelable)e.preventDefault();closeModal();
+  });
+  $('pmX').addEventListener('click',function(){closeModal()});
+  $('pmClose').addEventListener('click',function(){closeModal()});
+  document.addEventListener('keydown',function(e){
+    if(pm.hidden)return;
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeModal();return}
+    if(e.key==='Tab'){
+      var f=Array.prototype.filter.call(pmBox.querySelectorAll('a[href],button:not([disabled])'),function(n){return n.offsetParent!==null||n===document.activeElement});
+      if(!f.length)return;
+      var first=f[0],last=f[f.length-1],act=document.activeElement;
+      if(e.shiftKey&&(act===first||act===pmBox)){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&act===last){e.preventDefault();first.focus()}
+      else if(!pmBox.contains(act)){e.preventDefault();first.focus()}
+    }
+  },true);
+  window.addEventListener('hashchange',function(){closeModal(false,true)});
+  window.addEventListener('resize',fitAll);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+  function route(){
+    var h=location.hash.replace('#','');
+    var isCat=Object.prototype.hasOwnProperty.call(CATALOG,h);
+    var fromCat=prevCat;prevCat=isCat;
+    $('home').hidden=isCat;$('catalogPage').hidden=!isCat;
+    if(isCat){cpBrand='';renderCat(h);jumpTop();return}
+    // повернення з категорії: миттєво до блоку «Каталог» (або до обраного якоря)
+    var t=h&&document.getElementById(h);
+    if(fromCat){var tt=t||$('catalog');if(tt)tt.scrollIntoView({behavior:'instant',block:'start'})}
+    else if(t){t.scrollIntoView()}
+    if(wantFocus&&h==='request'){wantFocus=false;$('fMsg').focus()}
+    wantFocus=false;
+  }
+  window.addEventListener('hashchange',route);
+  /* При відкритті чи оновленні сторінка завжди починається з головного екрана:
+     якір на кшталт #request прибираємо, а відновлення прокрутки браузером вимикаємо. */
+  try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+  (function(){
+    var h0=location.hash.replace('#','');
+    if(h0&&!Object.prototype.hasOwnProperty.call(CATALOG,h0)){
+      try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}
+      jumpTop();
+    }
+    route();
+  })();
+
+
+  /* ---- Асортимент ---- */
+  var btn=$('railBtn'), list=$('railList');
+  function setRail(open){btn.setAttribute('aria-expanded',open?'true':'false');list.hidden=!open}
+  btn.addEventListener('click',function(){setRail(list.hidden)});
+  list.addEventListener('click',function(e){if(e.target.closest('a'))setRail(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!list.hidden){setRail(false);btn.focus()}});
+  document.addEventListener('click',function(e){if(!$('rail').contains(e.target))setRail(false)});
+
+  /* ---- Бургер-меню (до 760 px) ---- */
+  var burger=$('burger'), mnav=$('mainNav');
+  function setNav(open,back){
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    mnav.classList.toggle('open',open);
+    if(!open&&back)burger.focus();
+  }
+  burger.addEventListener('click',function(){setNav(!mnav.classList.contains('open'))});
+  mnav.addEventListener('click',function(e){if(e.target.closest('a'))setNav(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mnav.classList.contains('open')){setNav(false,true)}});
+  document.addEventListener('click',function(e){if(!e.target.closest('header.top'))setNav(false)});
+  // фокус пішов із шапки (Tab) - закриваємо меню
+  document.querySelector('header.top').addEventListener('focusout',function(e){
+    if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setNav(false);
+  });
+  window.addEventListener('resize',function(){if(window.innerWidth>760)setNav(false)});
+
+  /* ---- Тема ---- */
+  $('theme').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+
+  /* ---- Форма (демо) ---- */
+  $('reqForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var m=$('fMsgOut');
+    var ph=$('fPhone').value.trim();
+    if(!$('fName').value.trim()||!ph||!$('fConsent').checked){
+      m.className='msg err';m.textContent='Заповніть ім\'я, телефон і позначте згоду.';m.hidden=false;(!$('fName').value.trim()?$('fName'):!ph?$('fPhone'):$('fConsent')).focus();return}
+    var dg=ph.replace(/\D/g,'').length;
+    if(!/^\+?[\d\s()\-]+$/.test(ph)||dg<9||dg>13){
+      m.className='msg err';m.textContent='Вкажіть коректний номер телефону: від 9 до 13 цифр.';m.hidden=false;$('fPhone').focus();return}
+    m.className='msg';m.textContent='Демо-режим: заявку нікуди не надіслано. Форму буде підключено пізніше.';m.hidden=false;
+  });
+
+  /* ---- Поява блоків під час прокрутки ---- */
+  var items=document.querySelectorAll('.reveal');
+  if(!reduce&&'IntersectionObserver' in window){
+    root.classList.add('js');
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("is-visible");io.unobserve(en.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el){io.observe(el)});
+  }
+
+  /* ---- Паралакс головного екрана ---- */
+  var bg=$('heroBg');
+  if(!reduce&&bg){
+    var tick=false;
+    window.addEventListener('scroll',function(){
+      if(tick)return;tick=true;
+      requestAnimationFrame(function(){var y=Math.min(window.scrollY,1200);bg.style.transform='translate3d(0,'+(y*0.3)+'px,0)';tick=false});
+    },{passive:true});
+  }
+})();
+</script>
+
+</body></html>
